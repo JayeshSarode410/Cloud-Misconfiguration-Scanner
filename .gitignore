@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Scan results describe your weak spots, so never commit them
+data/
+
+# Credentials
+.env
+.aws/

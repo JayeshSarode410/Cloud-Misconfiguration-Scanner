@@ -1,0 +1,12 @@
+# Scanner
+boto3>=1.40
+rich>=13.0
+
+# Demo mode and tests
+moto[ec2,iam,s3]>=5.1
+pytest>=8.0
+httpx2
+
+# Dashboard
+fastapi>=0.115
+uvicorn>=0.30

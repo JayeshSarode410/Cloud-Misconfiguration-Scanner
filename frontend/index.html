@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:">
+  <title>Cloud Misconfiguration Scanner</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"
+          integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ"
+          crossorigin="anonymous"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Cloud Misconfiguration Scanner</h1>
+    <form id="scan-form">
+      <label for="mode">Account</label>
+      <select id="mode">
+        <option value="demo">Demo (simulated)</option>
+        <option value="aws">My AWS account</option>
+      </select>
+      <button id="run" type="submit">Run scan</button>
+    </form>
+  </header>
+
+  <main>
+    <p id="status" role="status"></p>
+    <p id="error" class="notice notice-error" role="alert" hidden></p>
+
+    <section id="empty" class="card empty" hidden>
+      <h2>No scans yet</h2>
+      <p>Run a scan of the demo account to see what the scanner finds. No AWS account is needed.</p>
+    </section>
+
+    <div id="results" hidden>
+      <p id="scan-info"></p>
+      <div id="incomplete" class="notice" hidden>
+        <strong>This scan is incomplete.</strong> These could not be checked:
+        <ul id="incomplete-list"></ul>
+      </div>
+
+      <section id="tiles" class="tiles" aria-label="Findings by severity"></section>
+
+      <div class="charts">
+        <section class="card">
+          <h2>Findings by service</h2>
+          <div class="chart"><canvas id="service-chart" role="img"></canvas></div>
+        </section>
+        <section class="card">
+          <h2>Findings per scan</h2>
+          <div class="chart"><canvas id="trend-chart" role="img"></canvas></div>
+        </section>
+      </div>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Findings</h2>
+          <div class="filters">
+            <input id="search" type="search" placeholder="Search findings" aria-label="Search findings">
+            <select id="severity-filter" aria-label="Severity">
+              <option value="">All severities</option>
+            </select>
+            <select id="service-filter" aria-label="Service">
+              <option value="">All services</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Severity</th><th>Problem</th><th>Resource</th><th>Service</th><th>Region</th></tr>
+            </thead>
+            <tbody id="findings"></tbody>
+          </table>
+        </div>
+        <p id="no-findings" hidden></p>
+      </section>
+
+      <section class="card">
+        <h2>Scan history</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Scan</th><th>Account</th><th class="num">Critical</th><th class="num">High</th>
+                <th class="num">Medium</th><th class="num">Low</th><th class="num">Total</th>
+              </tr>
+            </thead>
+            <tbody id="history"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
